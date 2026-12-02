@@ -35,6 +35,7 @@
     gopls
     gotools # goimports, stringer, etc.
     gofumpt
+    gcc # C compiler for cgo (Laravel Go's `go run`)
     # air
     # templ
   ];

@@ -125,6 +125,11 @@
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
+  # Tailscale VPN (free personal plan). Log in once with: sudo tailscale up
+  services.tailscale.enable = true;
+  # T3 Code server (port 3773) is reachable only over Tailscale, not the LAN.
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 3773 ];
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
