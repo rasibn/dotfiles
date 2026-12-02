@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Open code for review in a new herdr tab running nvim.
+#
+#   review-open diff  [--cwd DIR] [--label TEXT] [DiffviewOpen args...]
+#   review-open files [--cwd DIR] [--label TEXT] ENTRY...
+#
+# ENTRY is  path[:line[:col]][:note]  (paths relative to --cwd or absolute).
+# With --print, nothing is opened; the nvim command is printed instead.
+set -euo pipefail
+
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+mode="${1:-}"; shift || true
+case "$mode" in diff|files) ;; *) sed -n '2,9p' "$0" >&2; exit 2 ;; esac
+
+cwd="$PWD"; label=""; print=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --cwd) cwd="$2"; shift 2 ;;
+    --label) label="$2"; shift 2 ;;
+    --print) print=1; shift ;;
+    *) break ;;
+  esac
+done
+cwd="$(cd "$cwd" && pwd)"
+if [ "$mode" = files ] && [ $# -eq 0 ]; then echo "files: no entries given" >&2; exit 2; fi
+
+# Diffview resolves the repo from nvim's cwd, so start in the repo root.
+if [ "$mode" = diff ]; then
+  cwd="$(git -C "$cwd" rev-parse --show-toplevel)"
+fi
+[ -n "$label" ] || label="review: $(basename "$cwd")"
+
+spec="$(mktemp "${TMPDIR:-/tmp}/review-open.XXXXXX")"
+{ printf '%s\n' "$mode"; for a in "$@"; do printf '%s\n' "$a"; done; } >"$spec"
+cmd="nvim -S $here/open.lua"
+
+if [ "$print" = 1 ]; then
+  echo "cd $cwd && REVIEW_OPEN_SPEC=$spec $cmd"
+  exit 0
+fi
+
+command -v herdr >/dev/null || { echo "herdr not found" >&2; exit 1; }
+ws_args=()
+[ -n "${HERDR_WORKSPACE_ID:-}" ] && ws_args=(--workspace "$HERDR_WORKSPACE_ID")
+
+out="$(herdr tab create "${ws_args[@]}" --cwd "$cwd" --label "$label" \
+  --env "REVIEW_OPEN_SPEC=$spec" --focus)"
+pane="$(printf '%s' "$out" | jq -r '.result.root_pane.pane_id // empty')"
+[ -n "$pane" ] || { echo "could not read pane id from: $out" >&2; exit 1; }
+
+herdr pane run "$pane" "$cmd" >/dev/null
+echo "opened $mode review in herdr pane $pane ($cwd)"
