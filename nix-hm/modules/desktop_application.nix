@@ -17,6 +17,7 @@ in {
     feh
 
     # Development tools
+    claude-code
     t3code
     vscode
     # jetbrains.idea-community # or jetbrains.idea-ultimate
