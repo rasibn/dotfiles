@@ -43,7 +43,7 @@
     slumber
     neovim
     zoxide
-    opencode
+    # opencode
     codex
     codex-acp
     # lf # file manager in golang

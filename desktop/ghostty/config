@@ -57,3 +57,6 @@ window-padding-y = 10
 
 # Shell
 shell-integration-features = true
+
+# Free ctrl+enter (default: toggle_fullscreen) so it reaches apps
+keybind = ctrl+enter=unbind

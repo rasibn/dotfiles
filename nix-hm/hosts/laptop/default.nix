@@ -5,5 +5,7 @@
 }: {
   # Laptop-specific configuration
 
-  home.packages = [];
+  home.packages = with pkgs; [
+    android-tools
+  ];
 }

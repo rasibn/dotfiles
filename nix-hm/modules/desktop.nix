@@ -9,7 +9,6 @@
     pavucontrol
     wf-recorder
     slurp
-    anki
     swappy # A Wayland native snapshot and editor tool
     hyprlock
     swayidle

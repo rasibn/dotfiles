@@ -1,13 +1,8 @@
 {
   pkgs,
-  inputs,
-  system,
   ...
-}: let
-  voxtype = inputs.voxtype.packages.${system}.vulkan;
-in {
+}: {
   home.packages = with pkgs; [
-    voxtype
     wtype
     wl-clipboard
     pkgs.thunar

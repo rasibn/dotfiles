@@ -57,7 +57,6 @@ spawn-at-startup "swaybg" "-i" "/home/rasib/assets/dotfiles/desktop/linux/niri/w
 spawn-at-startup "udiskie"
 
 binds {
-    Mod+T repeat=false { spawn "voxtype" "record" "toggle"; }
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return { spawn "ghostty"; }
     Mod+D { spawn "rofi" "-show" "drun"; }

@@ -13,13 +13,13 @@
   nodePackages = with pkgs; [
     nodejs
     bun
-    biome
+    oxfmt
     oxlint
     pnpm
     typescript-language-server
-    svelte-language-server
-    tailwindcss-language-server
-    yaml-language-server
+    # svelte-language-server
+    # tailwindcss-language-server
+    # yaml-language-server
     prettierd
   ];
 
@@ -27,16 +27,16 @@
     uv
     python3
     ruff
-    pyright
+    ty
   ];
 
   goPackages = with pkgs; [
     go
     gopls
-    # gotools - conflics with gopls binary
+    gotools # goimports, stringer, etc.
     gofumpt
-    air
-    templ
+    # air
+    # templ
   ];
 
   gleamPackages = with pkgs; [
@@ -67,7 +67,7 @@
   ];
 
   cppPackages = with pkgs; [
-    # clang
+    clang
     gcc
     clang-tools
     gdb
@@ -80,15 +80,15 @@
 in {
   home.packages =
     goPackages
-    ++ javaPackages
+    # ++ javaPackages
     ++ nodePackages
     ++ pythonPackages
-    ++ gleamPackages
+    # ++ gleamPackages
     ++ rustPackages
     # ++ crystalPackages
     ++ nixPackages
     ++ luaPackages
-    ++ cppPackages
+    # ++ cppPackages
     # ++ OCamlPackages
     ;
 }
