@@ -53,7 +53,8 @@
   users.users.rasib = {
     isNormalUser = true;
     description = "rasib";
-    extraGroups = ["networkmanager" "wheel"];
+    # input: lets the hex-ptt user service read the keyboard (hold-to-dictate).
+    extraGroups = ["networkmanager" "wheel" "input"];
     shell = pkgs.fish;
     packages = with pkgs; [];
   };
@@ -74,6 +75,17 @@
     powerOnBoot = true;
   };
   services.blueman.enable = true;
+  # Right Alt → F13: the hold-to-dictate key for Hex (hex-ptt in services.nix).
+  # Apps never see a lone Alt tap, so menus don't steal Hex's paste.
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = ["*"];
+      settings.main.rightalt = "f13";
+    };
+  };
+  # udiskie (auto-mount + notifications for USB drives) needs udisks2.
+  services.udisks2.enable = true;
   # Home Manager owns swayidle; Hyprlock authenticates through PAM on Niri.
   security.pam.services.hyprlock = {};
   # services.hypridle.enable = true;

@@ -14,6 +14,25 @@
     autostart = true;
   };
 
+  # Hold Right Alt to dictate (keyd turns it into F13 in configuration.nix).
+  systemd.user.services.hex-ptt = {
+    Unit = {
+      Description = "Hex hold-to-dictate on Right Alt";
+      After = ["graphical-session.target"];
+      PartOf = ["graphical-session.target"];
+    };
+    Service = {
+      ExecStart = pkgs.writers.writePython3 "hex-ptt" {
+        libraries = [pkgs.python3Packages.evdev];
+        flakeIgnore = ["E501"];
+      } (builtins.readFile ../pkgs/hex-ptt.py);
+      Environment = ["PATH=${config.programs.hex.package}/bin"];
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+    Install.WantedBy = ["graphical-session.target"];
+  };
+
   # home-manager services
   services = {
     cliphist = {

@@ -62,9 +62,13 @@ spawn-at-startup "waybar" "-c" "/home/rasib/assets/dotfiles/desktop/linux/waybar
 spawn-at-startup "blueman-applet"
 spawn-at-startup "swaybg" "-i" "/home/rasib/assets/dotfiles/desktop/linux/niri/wallpapers/madoka-shooting-stars.png" "-m" "fill"
 spawn-at-startup "udiskie"
+spawn-at-startup "/home/rasib/assets/dotfiles/desktop/linux/niri/device-notify.sh"
 
 binds {
     Mod+T repeat=false { spawn "hex" "dictation" "toggle"; }
+    Mod+Shift+T repeat=false { spawn "hex" "dictation" "toggle" "--raw"; }
+    Mod+Alt+V repeat=false { spawn "hex" "paste-last"; }
+    Mod+Alt+A repeat=false { spawn "hex" "annotate" "toggle"; }
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+Return { spawn "ghostty"; }
     Mod+D { spawn "rofi" "-show" "drun"; }
