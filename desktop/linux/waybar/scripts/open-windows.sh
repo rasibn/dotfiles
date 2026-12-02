@@ -59,7 +59,7 @@ jq -c --argjson workspace_id "$workspace_id" \
       | if (if $is_niri then $window.is_focused else $window.focusHistoryID == 0 end) then
           "<span foreground=\"#a02058\">  ● \($app)  </span>"
         else
-          "<span foreground=\"#826b75\">  <span alpha=\"1\">●</span> \($app)  </span>"
+          "<span foreground=\"#6e4a59\">  <span alpha=\"1\">●</span> \($app)  </span>"
         end
     )
   | join(" ")

@@ -73,6 +73,10 @@
     gdb
   ];
 
+  phpPackages = [
+    (pkgs.callPackage ../pkgs/laravel-cli.nix {})
+  ];
+
   luaPackages = with pkgs; [
     stylua
     lua-language-server
@@ -88,6 +92,7 @@ in {
     # ++ crystalPackages
     ++ nixPackages
     ++ luaPackages
+    ++ phpPackages
     # ++ cppPackages
     # ++ OCamlPackages
     ;

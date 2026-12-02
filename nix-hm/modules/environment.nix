@@ -16,8 +16,6 @@ in {
     DOTFILE_DIR = dotfiles_dir;
   };
 
-  home.sessionPath = ["${config.home.homeDirectory}/.laravel/bin"];
-
   home.file = {
     ".config/rofi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/linux/rofi";
     ".config/mako/config".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/linux/mako/config";

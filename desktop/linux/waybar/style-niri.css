@@ -5,7 +5,7 @@
 
 * {
   font-family: "CaskaydiaCove Nerd Font", "Font Awesome 6 Free";
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   border: none;
   min-height: 0;
@@ -17,7 +17,8 @@ window#waybar > box {
   border-radius: 16px;
   padding: 1px 3px;
 }
-#workspaces, #custom-open-windows, #clock, #tray, #network, #pulseaudio, #custom-recording, #custom-voxtype, #custom-power {
+#workspaces, #custom-open-windows, #clock, #tray, #network, #pulseaudio, #custom-recording, #custom-power,
+#privacy, #cpu, #memory {
   background: rgba(255, 255, 255, 0.48);
   border-radius: 12px;
   margin: 0 2px;
@@ -28,8 +29,10 @@ window#waybar > box {
 #workspaces button {
   background: transparent;
   color: @text;
-  padding: 0 6px;
-  margin: 0 1px;
+  min-width: 0;
+  min-height: 20px;
+  padding: 0 7px;
+  margin: 2px 1px;
   border: none;
   border-radius: 10px;
   box-shadow: none;
@@ -40,13 +43,22 @@ window#waybar > box {
 #workspaces button.active, #workspaces button.focused { background: #e993b8; color: #542036; }
 #workspaces button:hover { background: rgba(255, 255, 255, 0.65); }
 #workspaces button.urgent { color: #b51d51; }
+#workspaces button.empty { color: @muted; }
+#workspaces button.active.empty, #workspaces button.focused.empty { color: #542036; }
+/* niri always adds one empty workspace after the named ones; collapse it */
+#workspaces button.empty:last-child { padding: 0; margin: 0; min-width: 0; min-height: 0; font-size: 0; }
 #clock { color: @accent; font-weight: 600; }
 #custom-open-windows { padding: 0 5px; }
-#network, #pulseaudio, #custom-voxtype { color: @accent; }
+#network, #pulseaudio { color: @accent; }
 #custom-recording { color: #d1264c; font-weight: 700; }
 #pulseaudio.muted, #network.disconnected { color: @muted; }
 #tray { padding: 0 5px; }
-#network:hover, #pulseaudio:hover, #custom-voxtype:hover, #clock:hover, #custom-power:hover { background: rgba(255, 255, 255, 0.75); }
-#custom-power { color: @accent; padding: 0 8px; }
+#network:hover, #pulseaudio:hover, #cpu:hover, #memory:hover, #clock:hover, #custom-power:hover { background: rgba(255, 255, 255, 0.75); }
+#custom-power { color: @accent; padding: 0; min-width: 28px; border-radius: 14px; }
 tooltip { background: #fff0f6; border-radius: 8px; border: 1px solid #efbad0; }
 tooltip label { color: @text; padding: 4px; }
+
+/* Status pills: icon-only toggles are muted when off, highlighted when on. */
+#cpu.warning, #memory.warning { color: #b51d51; font-weight: 600; }
+#privacy { padding: 0 8px; }
+#privacy-item { color: #d1264c; }

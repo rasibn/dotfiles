@@ -1,8 +1,17 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }: {
+  imports = [inputs.hex.homeManagerModules.hex];
+
+  # Hex: local voice dictation (replaces voxtype). Toggle with Mod+T in niri.
+  programs.hex = {
+    enable = true;
+    autostart = true;
+  };
+
   # home-manager services
   services = {
     cliphist = {
