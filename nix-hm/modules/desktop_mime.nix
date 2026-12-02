@@ -8,8 +8,6 @@
   nvimDesktop = "nvim.desktop";
   fehDesktop = "feh.desktop";
   mpvDesktop = "mpv.desktop";
-  foliateDesktop = "com.github.johnfactotum.Foliate.desktop";
-  zathuraDesktop = "org.pwmt.zathura.desktop";
 in {
   xdg.desktopEntries.nvim = {
     name = "Neovim";
@@ -56,11 +54,8 @@ in {
       "audio/mpeg" = [mpvDesktop];
       "audio/flac" = [mpvDesktop];
 
-      # PDF → Zathura (fallback to Brave)
-      "application/pdf" = [zathuraDesktop braveDesktop];
-
-      # EPUB → Foliate
-      "application/epub+zip" = [foliateDesktop];
+      # PDF → Brave
+      "application/pdf" = [braveDesktop];
 
       # Text / code → Neovim
       "text/plain" = [nvimDesktop];

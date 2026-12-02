@@ -21,7 +21,6 @@
 
   devTools = with pkgs; [
     inotify-tools # for golang templ's hotreload
-    jujutsu
     nix-direnv
     direnv
     devenv
@@ -42,7 +41,6 @@
   tuiApps = with pkgs; [
     htop-vim
     slumber
-    helix
     neovim
     zoxide
     opencode

@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   inputs,
   system,
@@ -11,23 +10,14 @@ in {
     voxtype
     wtype
     wl-clipboard
-    zed-editor
-
     pkgs.thunar
     pkgs.thunar-volman # for removable drives
     pkgs.tumbler # for thumbnails
-    vesktop
-
     mpv
     feh
 
-    # E-book readers
-    foliate
-    zathura
-
-    maestral-gui
-
     # Development tools
+    t3code
     vscode
     # jetbrains.idea-community # or jetbrains.idea-ultimate
     brave
@@ -40,9 +30,4 @@ in {
 
     # inputs.zen-browser.packages."${system}".default
   ];
-
-  programs.firefox = {
-    enable = true;
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
-  };
 }

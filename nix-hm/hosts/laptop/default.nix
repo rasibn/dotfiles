@@ -5,9 +5,5 @@
 }: {
   # Laptop-specific configuration
 
-  home = {
-    packages = with pkgs; [
-      obsidian
-    ];
-  };
+  home.packages = [];
 }
