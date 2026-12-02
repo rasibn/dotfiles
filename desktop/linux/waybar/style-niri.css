@@ -5,7 +5,7 @@
 
 * {
   font-family: "CaskaydiaCove Nerd Font", "Font Awesome 6 Free";
-  font-size: 13px;
+  font-size: 9px;
   font-weight: 500;
   border: none;
   min-height: 0;
@@ -14,24 +14,24 @@ window#waybar { background: transparent; color: @text; box-shadow: none; }
 window#waybar > box {
   background: rgba(255, 218, 235, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 24px;
-  padding: 5px;
+  border-radius: 16px;
+  padding: 1px 3px;
 }
 #workspaces, #custom-open-windows, #clock, #tray, #network, #pulseaudio, #custom-recording, #custom-voxtype, #custom-power {
   background: rgba(255, 255, 255, 0.48);
-  border-radius: 18px;
-  margin: 0 3px;
-  padding: 0 12px;
+  border-radius: 12px;
+  margin: 0 2px;
+  padding: 0 8px;
   color: @text;
 }
-#workspaces { padding: 2px 4px; }
+#workspaces { padding: 1px 3px; }
 #workspaces button {
   background: transparent;
   color: @text;
-  padding: 0 9px;
+  padding: 0 6px;
   margin: 0 1px;
   border: none;
-  border-radius: 15px;
+  border-radius: 10px;
   box-shadow: none;
   text-shadow: none;
   font-weight: 600;
@@ -41,12 +41,12 @@ window#waybar > box {
 #workspaces button:hover { background: rgba(255, 255, 255, 0.65); }
 #workspaces button.urgent { color: #b51d51; }
 #clock { color: @accent; font-weight: 600; }
-#custom-open-windows { padding: 0 8px; }
+#custom-open-windows { padding: 0 5px; }
 #network, #pulseaudio, #custom-voxtype { color: @accent; }
 #custom-recording { color: #d1264c; font-weight: 700; }
 #pulseaudio.muted, #network.disconnected { color: @muted; }
-#tray { padding: 0 8px; }
+#tray { padding: 0 5px; }
 #network:hover, #pulseaudio:hover, #custom-voxtype:hover, #clock:hover, #custom-power:hover { background: rgba(255, 255, 255, 0.75); }
-#custom-power { color: @accent; padding: 0 12px; }
-tooltip { background: #fff0f6; border-radius: 12px; border: 1px solid #efbad0; }
-tooltip label { color: @text; padding: 6px; }
+#custom-power { color: @accent; padding: 0 8px; }
+tooltip { background: #fff0f6; border-radius: 8px; border: 1px solid #efbad0; }
+tooltip label { color: @text; padding: 4px; }
