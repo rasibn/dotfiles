@@ -21,8 +21,6 @@
 
   devTools = with pkgs; [
     inotify-tools # for golang templ's hotreload
-    nix-direnv
-    direnv
     devenv
     sqlite
     duckdb
@@ -50,6 +48,11 @@
   ];
 in {
   programs = {
+    # direnv with the fish hook, so `.envrc` (e.g. `use flake`) loads on cd.
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
     lazygit.enable = true;
     lazydocker.enable = true;
     gh.enable = true;
