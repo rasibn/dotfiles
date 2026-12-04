@@ -60,7 +60,7 @@ workspace "4"
 
 spawn-at-startup "waybar" "-c" "/home/rasib/assets/dotfiles/desktop/linux/waybar/config-niri.jsonc" "-s" "/home/rasib/assets/dotfiles/desktop/linux/waybar/style-niri.css"
 spawn-at-startup "blueman-applet"
-spawn-at-startup "swaybg" "-i" "/home/rasib/assets/dotfiles/desktop/linux/niri/wallpapers/madoka-shooting-stars.png" "-m" "fill"
+spawn-at-startup "swaybg" "-i" "/home/rasib/assets/dotfiles/desktop/linux/niri/wallpapers/purple-nebula.png" "-m" "fill"
 spawn-at-startup "udiskie"
 spawn-at-startup "/home/rasib/assets/dotfiles/desktop/linux/niri/device-notify.sh"
 
