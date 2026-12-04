@@ -10,6 +10,11 @@
     jdk
   ];
 
+  # Only what `./mvnw spotless:apply` needs; the wrapper downloads Maven itself.
+  javaFormatPackages = with pkgs; [
+    jdk21
+  ];
+
   nodePackages = with pkgs; [
     nodejs
     bun
@@ -17,7 +22,7 @@
     oxlint
     pnpm
     typescript-language-server
-    # svelte-language-server
+    svelte-language-server
     # tailwindcss-language-server
     # yaml-language-server
     prettierd
@@ -86,6 +91,7 @@ in {
   home.packages =
     goPackages
     # ++ javaPackages
+    ++ javaFormatPackages
     ++ nodePackages
     ++ pythonPackages
     # ++ gleamPackages

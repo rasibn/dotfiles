@@ -25,7 +25,23 @@ return {
       }, "\n"),
       padding = 1,
     })
+    table.insert(sections, 2, {
+      title = "Completion & snippets",
+      text = table.concat({
+        "Insert mode, while the completion menu is open or a snippet is active",
+        "Ctrl-e  Close menu, keep text   Ctrl-y  Accept item",
+        "Tab     Accept / next param     S-Tab   Previous param",
+        "Ctrl-g  Edit placeholder        Ctrl-space  Open menu / docs",
+        "Menu blocks Tab to next param? Ctrl-e first, then Tab",
+      }, "\n"),
+      padding = 1,
+    })
     opts.dashboard.sections = sections
+
+    local keep = { ["Find File"] = true, ["Find Text"] = true, ["Lazy Extras"] = true, ["Lazy"] = true, ["Quit"] = true }
+    opts.dashboard.preset.keys = vim.tbl_filter(function(key)
+      return keep[key.desc]
+    end, opts.dashboard.preset.keys)
 
     table.insert(opts.dashboard.preset.keys, 1, {
       icon = " ",
