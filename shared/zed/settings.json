@@ -98,7 +98,7 @@
   "show_edit_predictions": true,
   "languages": {
     "Python": {
-      "language_servers": ["ruff", "basedpyright", "!pyright"],
+      "language_servers": ["ruff", "basedpyright"],
       "formatter": [
         {
           "code_action": "source.organizeImports.ruff"

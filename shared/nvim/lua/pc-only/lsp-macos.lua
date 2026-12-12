@@ -2,6 +2,7 @@
 --
 -- Install dependencies:
 --   brew install jdtls
+--   uv tool install ty
 --   npm install -g svelte-language-server @tailwindcss/language-server @vtsls/language-server @fsouza/prettierd
 --   go install github.com/sqls-server/sqls@latest
 --
@@ -15,7 +16,7 @@ return {
       servers = {
         rust_analyzer = {},
         ruff = {},
-        pyright = {},
+        ty = { mason = false },
         gopls = {},
         yamlls = {},
         sourcekit = {},
@@ -23,6 +24,7 @@ return {
         gleam = {},
         templ = {},
         volar = {}, -- vue-language-server
+        kotlin_lsp = { cmd = { "/opt/homebrew/bin/kotlin-lsp", "--stdio" } },
         jdtls = {
           cmd = {
             "/opt/homebrew/bin/jdtls",

@@ -45,7 +45,7 @@ return {
           },
         },
         jdtls = {},
-        pyright = {},
+        ty = { mason = false },
         nil_ls = {},
         yamlls = {},
         ocamllsp = {},
