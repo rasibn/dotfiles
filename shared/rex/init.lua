@@ -76,7 +76,8 @@ prefix("shift+1", "pane.move_to_new_tab") -- !
 prefix("t", "pane.new_floating")
 
 prefix("v", "pane.copy_mode.enter")
-prefix("[", "pane.copy_mode.enter")
+prefix("[", "client.tab.previous")
+prefix("]", "client.tab.next")
 
 prefix("shift+;", "client.palette.toggle") -- :
 prefix("shift+/", "client.key_hints.show") -- ?
