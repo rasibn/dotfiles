@@ -84,6 +84,7 @@ binds {
     Mod+V { spawn "sh" "-c" "selection=$(cliphist list | rofi -dmenu -p Clipboard) && [ -n \"$selection\" ] && printf '%s\\n' \"$selection\" | cliphist decode | wl-copy"; }
     Mod+Q repeat=false { close-window; }
     Mod+O repeat=false { toggle-overview; }
+    Mod+B repeat=false { spawn "pkill" "-SIGUSR1" "-f" "^waybar"; }
     Mod+Shift+E { spawn "rofi" "-show" "p" "-modi" "p:/home/rasib/assets/dotfiles/desktop/linux/rofi/powermenu"; }
 
     Mod+H { focus-column-left; }
