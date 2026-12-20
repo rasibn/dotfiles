@@ -63,6 +63,7 @@
           ./configuration.nix
           home-manager.nixosModules.home-manager
           {
+            networking.hostName = "nixos-desktop";
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "backup";
@@ -90,6 +91,7 @@
           ./configuration.nix
           home-manager.nixosModules.home-manager
           {
+            networking.hostName = "nixos-laptop";
             powerManagement.enable = true;
             services.auto-cpufreq = {
               enable = true;
