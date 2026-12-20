@@ -20,6 +20,7 @@
     "memory",
     "network",
     "pulseaudio",
+    "battery",
     "custom/recording",
     "custom/power"
   ],
@@ -71,6 +72,15 @@
     ]
   },
   // Only visible while the mic or a screen share is in use.
+  "battery": {
+    "interval": 30,
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+    "tooltip-format": "{timeTo}"
+  },
   "privacy": {
     "icon-spacing": 4,
     "icon-size": 13,
