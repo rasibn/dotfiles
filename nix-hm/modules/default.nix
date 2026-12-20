@@ -11,5 +11,6 @@
     ./terminal_git.nix
     ./languages.nix
     ./terminal_tmux.nix
+    ./waybar.nix
   ];
 }

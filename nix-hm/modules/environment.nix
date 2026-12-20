@@ -27,7 +27,6 @@ in {
     ".config/fish/functions/prnvim.fish".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/shared/fish/functions/prnvim.fish";
     ".wezterm.lua".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/.wezterm.lua";
     ".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/ghostty";
-    ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/linux/waybar";
 
     ".config/niri".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/linux/niri";
     ".config/hypr/hyprlock.conf".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/desktop/linux/hypr/hyprlock.conf";

@@ -4,7 +4,6 @@
   ...
 }: let
   mainTools = with pkgs; [
-    waybar
     rofi-unwrapped
     pavucontrol
     brightnessctl
