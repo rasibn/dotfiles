@@ -73,6 +73,11 @@
   nix.extraOptions = ''
     !include /home/rasib/.config/nix/github-token.conf
   '';
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 10d";
+  };
   # programs.hyprland.enable = true;
   programs.niri.enable = true;
   programs.fish.enable = true;
