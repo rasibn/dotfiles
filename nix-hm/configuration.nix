@@ -66,6 +66,13 @@
   nixpkgs.config.allowUnfree = true;
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  # GitHub token for flake fetches (avoids the 60 req/hour unauthenticated API limit).
+  # The file lives outside the repo and the Nix store; `!include` ignores it if missing.
+  # Contents: access-tokens = github.com=<token>
+  nix.extraOptions = ''
+    !include /home/rasib/.config/nix/github-token.conf
+  '';
   # programs.hyprland.enable = true;
   programs.niri.enable = true;
   programs.fish.enable = true;
@@ -128,7 +135,7 @@
   # Tailscale VPN (free personal plan). Log in once with: sudo tailscale up
   services.tailscale.enable = true;
   # T3 Code server (port 3773) is reachable only over Tailscale, not the LAN.
-  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 3773 ];
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [3773];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
