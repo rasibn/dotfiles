@@ -130,7 +130,7 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
 
   # Tailscale VPN (free personal plan). Log in once with: sudo tailscale up
   services.tailscale.enable = true;
