@@ -81,7 +81,6 @@
   # programs.hyprland.enable = true;
   programs.niri.enable = true;
   programs.fish.enable = true;
-  programs.droidcam.enable = true;
 
   hardware.bluetooth = {
     enable = true;
