@@ -88,6 +88,7 @@
         };
         modules = [
           ./hosts/laptop/hardware.nix
+          ./hosts/laptop/webcam.nix
           ./configuration.nix
           home-manager.nixosModules.home-manager
           {
