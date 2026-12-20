@@ -7,6 +7,7 @@
     waybar
     rofi-unwrapped
     pavucontrol
+    brightnessctl
     wf-recorder
     slurp
     swappy # A Wayland native snapshot and editor tool (hyprland binds)
